@@ -5,35 +5,51 @@ public:
         return false;
     }
     int myAtoi(string s) {
+        // int n=s.size();
+        // int num=0;
+        // int sign=+1; //default is positive, -1 for negative
+        // int i=0;
+        // //1. Ignoring White spaces
+        // while(i<n&&s[i]==' '){
+        //     i+=1;
+        // }
+        // // 2. Signedness
+        // if(i<n){
+        //     if(s[i]=='-'){
+        //         sign=-1;
+        //         i+=1;
+        //     }
+        //     else if(s[i]=='+'){
+        //          i+=1;
+        //     }
+        // }
+        // //3. Conversion
+        // while(i<n&&isDigit(s[i])){
+        //     int digit=s[i]-'0';
+        //     //rounding
+        //     //// Check overflow before multiplying by 10 
+        //     if (num > INT_MAX / 10 || (num == INT_MAX / 10 && digit > 7)) { 
+        //         return sign == 1 ? INT_MAX : INT_MIN; 
+        //     }
+        //     num=num*10+digit;
+        //     i+=1;
+        // }
+        // return sign*num;
         int n=s.size();
-        int num=0;
-        int sign=+1; //default is positive, -1 for negative
-        int i=0;
-        //1. Ignoring White spaces
-        while(i<n&&s[i]==' '){
-            i+=1;
-        }
-        // 2. Signedness
-        if(i<n){
-            if(s[i]=='-'){
-                sign=-1;
-                i+=1;
-            }
-            else if(s[i]=='+'){
-                 i+=1;
-            }
-        }
-        //3. Conversion
+        long long num=0;
+        int i=0,sign=1;
+        while(i<n&&s[i]==' ') i++;
+        if(i<n&&(s[i]=='-'||s[i]=='+')){
+          if(s[i]=='-') sign=-1;
+          i++;
+        }   
         while(i<n&&isDigit(s[i])){
             int digit=s[i]-'0';
-            //rounding
-            //// Check overflow before multiplying by 10 
-            if (num > INT_MAX / 10 || (num == INT_MAX / 10 && digit > 7)) { 
-                return sign == 1 ? INT_MAX : INT_MIN; 
-            }
             num=num*10+digit;
-            i+=1;
+            if(sign==-1&&num>-(long long)INT_MIN) return INT_MIN;
+            if(sign==1&&num>INT_MAX) return INT_MAX;
+            i++;
         }
-        return sign*num;
+        return (int)(sign*num);
     }
 };
