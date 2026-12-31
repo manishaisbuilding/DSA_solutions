@@ -1,7 +1,7 @@
 class Solution {
 public:
     double pow(double x,long long n){
-        if(n==0) return 1;
+        if(n==0) return 1.0;
         double half=pow(x,n/2);
         if(n%2==0){
            return half*half;
@@ -15,5 +15,17 @@ public:
           return 1.0/pow(x,exp);
         }
         return pow(x,exp);
+        
+        // if(n == 0) return 1.0;
+
+        // double half = myPow(x, n / 2);
+
+        // if(n % 2 == 0)
+        //     return half * half;
+
+        // if(n > 0)
+        //     return half * half * x;
+
+        // return half * half / x;
     }
 };
