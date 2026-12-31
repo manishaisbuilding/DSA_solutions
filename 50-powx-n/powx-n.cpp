@@ -2,11 +2,18 @@ class Solution {
 public:
     double pow(double x,long long n){
         if(n==0) return 1.0;
-        double half=pow(x,n/2);
-        if(n%2==0){
-           return half*half;
+        // double half = power(x, n / 2);
+
+        // if(n % 2 == 0)
+        //     return half * half;
+
+        // return x * half * half;
+        if(n%2!=0){
+            return x*pow(x,n-1);
         }
-        return x*half*half;
+            x=x*x;
+            n=n/2;
+            return pow(x,n);
     }
     double myPow(double x, int n) {
         long long exp=n;
